@@ -58,6 +58,12 @@ const services = lab.services;
                                     <dt>CPU</dt>
                                     <dd>{server.cpu}</dd>
                                 </div>
+                                {server.gpu && (
+                                    <div>
+                                        <dt>GPU</dt>
+                                        <dd>{server.gpu}</dd>
+                                    </div>
+                                )}
                                 <div>
                                     <dt>RAM</dt>
                                     <dd>{server.ram}</dd>
@@ -204,7 +210,9 @@ const services = lab.services;
     }
     h2 {
         margin: 0 0 20px;
-        font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-family:
+            "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas,
+            monospace;
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.12em;
@@ -279,7 +287,9 @@ const services = lab.services;
         background: #13202b;
     }
     .service-card .name {
-        font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-family:
+            "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas,
+            monospace;
         font-weight: 600;
         color: #f1f5f9;
     }
