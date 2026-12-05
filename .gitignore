@@ -114,3 +114,6 @@ dist
 
 # superpowers scratch
 .superpowers/
+
+# astro cache
+.astro/
