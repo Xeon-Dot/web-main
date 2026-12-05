@@ -17,6 +17,7 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 - 레이아웃·카피·스타일은 `src/pages/index.astro` 단일 파일. Astro scoped style이지만 `:root`/`html`/`body` 선택자는 unscoped로 출력된다(빌드 산출물에서 확인).
 - 서비스 카드는 `lab.json`의 `url` 필드로 링크됨 (새 탭 + `noopener`). `url`이 없으면 `#`.
 - 그리드의 남는 마지막 줄 칸은 `index.astro` 끝의 인라인 스크립트가 런타임에 빈 카드(`.grid-filler`)로 채운다 — 열 수가 가변이라 서버에서 계산할 수 없음. 이 스크립트를 지우면 레이아웃에 빈틈이 생긴다.
+- JS로 만든 요소는 `data-astro-cid-*` 속성이 없어 scoped `.card` 스타일을 받지 못한다. `.grid-filler` 스타일은 반드시 `:global(.grid-filler)`로 정의할 것 — scoped로 두면 카드가 투명해진다(과거 버그).
 
 ## Conventions
 

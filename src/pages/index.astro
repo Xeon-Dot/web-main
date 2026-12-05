@@ -264,6 +264,15 @@ const services = lab.services;
         overflow-wrap: anywhere;
     }
 
+    /* JS가 만든 요소는 data-astro-cid가 없어 scoped .card 스타일을 못 받는다. */
+    :global(.grid-filler) {
+        display: block;
+        padding: 20px;
+        background: #111822;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+    }
+
     .server-card .name {
         margin: 0;
         font-family:
