@@ -20,8 +20,8 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 ## Conventions
 
 - 사이트 문구는 한국어 유지.
-- 브랜드: 대표색 `#aaf`, 배경 `#0a0e14`. 본문 Pretendard, 모노 요소(h1·서버명·스펙 라벨·nav 워드마크) JetBrains Mono.
-- 폰트는 npm 패키지로 자체 호스팅(`pretendard`, `@fontsource-variable/jetbrains-mono`, `index.astro` 프론트매터에서 CSS import) — CDN 링크를 다시 추가하지 말 것.
+- 브랜드: 대표색 `#aaf`, 배경 `#0a0e14`. 본문 Pretendard GOV, 모노 요소(h1·서버명·스펙 라벨·nav 워드마크) JetBrains Mono.
+- 폰트는 npm 패키지로 자체 호스팅(`pretendard-gov`, `@fontsource-variable/jetbrains-mono`, `index.astro` 프론트매터에서 CSS import) — CDN 링크를 다시 추가하지 말 것.
 - 단일 정적 페이지이므로 새 의존성 추가는 신중히.
 
 ## Generated — 수정하지 말 것
