@@ -1,9 +1,206 @@
 ---
+import lab from '../data/lab.json';
+
+const servers = lab.servers;
+const services = lab.services;
 ---
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <title>Xeon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Xeon — Nergis가 직접 운영하는 Home Lab. 두 대의 서버와 셀프호스팅 서비스 소개." />
+    <title>Xeon — Nergis의 Home Lab</title>
   </head>
-  <body></body>
+  <body>
+    <header class="hero">
+      <p class="badge"><span class="dot"></span>HOME LAB · xeon.kr</p>
+      <h1>Xeon</h1>
+      <p class="tagline">Nergis의 Home Lab</p>
+      <p class="desc">두 대의 서버로 직접 운영하는 개인 인프라 랩.</p>
+    </header>
+
+    <main>
+      <section id="hardware" aria-labelledby="hardware-title">
+        <h2 id="hardware-title">하드웨어</h2>
+        <div class="grid">
+          {servers.map((server) => (
+            <article class="card server-card">
+              <h3 class="name">{server.name}</h3>
+              <p class="role">{server.role}</p>
+              <dl>
+                <div><dt>CPU</dt><dd>{server.cpu}</dd></div>
+                <div><dt>RAM</dt><dd>{server.ram}</dd></div>
+                <div><dt>STORAGE</dt><dd>{server.storage}</dd></div>
+                <div><dt>OS</dt><dd>{server.os}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-title">
+        <h2 id="services-title">서비스</h2>
+        <div class="grid">
+          {services.map((service) => (
+            <a class="card service-card" href="#">
+              <span class="name">{service.name}</span>
+              <span class="desc">{service.desc}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Nergis · xeon.kr</p>
+    </footer>
+  </body>
 </html>
+
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    background: #0a0e14;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+  }
+  body {
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 0 24px 48px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hero {
+    padding: 96px 0 72px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #22d3ee;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+  h1 {
+    margin: 12px 0 4px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: clamp(48px, 10vw, 96px);
+    line-height: 1.1;
+    color: #f8fafc;
+  }
+  .tagline {
+    margin: 0;
+    font-size: 20px;
+    color: #94a3b8;
+  }
+  .desc {
+    margin: 16px 0 0;
+    max-width: 40ch;
+    color: #cbd5e1;
+  }
+
+  section {
+    padding: 32px 0;
+  }
+  h2 {
+    margin: 0 0 20px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #22d3ee;
+  }
+  h2::before {
+    content: '$ ';
+    color: #475569;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: block;
+    padding: 20px;
+    background: #111822;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .server-card .name {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 18px;
+    color: #f8fafc;
+  }
+  .server-card .role {
+    margin: 4px 0 16px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+  }
+  dt {
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  dd {
+    margin: 0;
+    text-align: right;
+    color: #cbd5e1;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .service-card:hover {
+    border-color: #22d3ee;
+    background: #13202b;
+  }
+  .service-card .name {
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .service-card .desc {
+    margin: 0;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  footer {
+    padding-top: 48px;
+    border-top: 1px solid #1e293b;
+    font-size: 13px;
+    color: #64748b;
+  }
+</style>

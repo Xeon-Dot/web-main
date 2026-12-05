@@ -1,0 +1,32 @@
+{
+  "servers": [
+    {
+      "name": "XEON-01",
+      "role": "메인 서버 · 가상화",
+      "cpu": "Intel Xeon E5-2680 v4 (14C)",
+      "ram": "64GB DDR4 ECC",
+      "storage": "4TB (ZFS RAID-Z)",
+      "os": "Proxmox VE"
+    },
+    {
+      "name": "XEON-02",
+      "role": "NAS · 백업",
+      "cpu": "Intel Xeon E3-1230 v6 (4C)",
+      "ram": "32GB DDR4 ECC",
+      "storage": "24TB (RAID-Z2)",
+      "os": "TrueNAS"
+    }
+  ],
+  "services": [
+    { "name": "Nextcloud", "desc": "개인 클라우드 스토리지" },
+    { "name": "Jellyfin", "desc": "미디어 서버" },
+    { "name": "Pi-hole", "desc": "네트워크 전체 광고 차단" },
+    { "name": "Home Assistant", "desc": "홈 오토메이션" },
+    { "name": "Gitea", "desc": "셀프호스팅 Git" },
+    { "name": "Immich", "desc": "사진 백업 · 관리" },
+    { "name": "Vaultwarden", "desc": "비밀번호 관리자" },
+    { "name": "Grafana", "desc": "랩 모니터링 대시보드" },
+    { "name": "Uptime Kuma", "desc": "서비스 가동률 모니터링" },
+    { "name": "Nginx Proxy Manager", "desc": "리버스 프록시 관리" }
+  ]
+}
