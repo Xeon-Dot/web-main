@@ -24,6 +24,26 @@ const focus = [
     },
 ];
 
+const members = [
+    {
+        name: "Nergis",
+        role: "팀장",
+        links: [
+            { label: "Web", url: "https://nergis.dev" },
+            { label: "GitHub", url: "https://github.com/Nergis0318" },
+            { label: "X", url: "https://x.com/Dev_Nergis" },
+        ],
+    },
+    {
+        name: "Kalpha",
+        role: "팀원",
+        links: [
+            { label: "Web", url: "https://kalpha.kr" },
+            { label: "GitHub", url: "https://github.com/gguatit" },
+        ],
+    },
+];
+
 const projects = [
     {
         name: "ARTEX-ko",
@@ -94,6 +114,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xeon.kr");
                         <article class="card focus-card">
                             <h3>{item.name}</h3>
                             <p class="desc">{item.desc}</p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section id="team" aria-labelledby="team-title">
+                <h2 id="team-title">TEAM</h2>
+                <div class="grid" data-filler="함께할 팀원을 찾고 있습니다.">
+                    {members.map((member) => (
+                        <article class="card member-card">
+                            <h3 class="name">{member.name}</h3>
+                            <p class="role">{member.role}</p>
+                            <ul class="member-links">
+                                {member.links.map((link) => (
+                                    <li>
+                                        <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
                         </article>
                     ))}
                 </div>
