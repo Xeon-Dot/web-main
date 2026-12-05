@@ -47,6 +47,14 @@ nav .brand {
   font-weight: 600;
   color: #f8fafc;
 }
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+nav a[aria-current="page"] {
+  color: #aaf;
+}
 
 .hero {
   padding: 96px 0 72px;
