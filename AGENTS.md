@@ -9,13 +9,14 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 - `vp run dev` — 개발 서버 (`astro dev` 스크립트 실행). `vp dev`는 빌트인 Vite dev라 이 프로젝트에선 쓰지 않는다. 스크립트는 항상 `vp run <script>`로 실행.
 - `vp run build` — **유일한 검증 게이트**. 테스트 스위트는 없다 (`vp test` 대신 빌드 + 산출물 확인).
 - `vp check` — oxlint/oxfmt/tsc. 커밋 훅(`vite.config.ts`의 `staged`)이 staged 파일에 `vp check --fix`를 자동 실행하며 파일을 수정할 수 있다.
-- 빌드 후 `dist/index.html` 확인: 카드 수가 `lab.json`의 servers/services 항목 수와 일치, `<script` 0개, 한국어 문자열 정상, 외부 CDN 참조 0개.
+- 빌드 후 `dist/index.html` 확인: 카드 수가 `lab.json`의 servers/services 항목 수와 일치, `<script` 1개(그리드 빈칸 채움), 한국어 문자열 정상, 외부 CDN 참조 0개.
 
 ## Content editing
 
 - 서버/서비스 데이터는 `src/data/lab.json`만 수정한다 (페이지가 import함). 이 파일이 사용자가 직접 채우는 곳.
 - 레이아웃·카피·스타일은 `src/pages/index.astro` 단일 파일. Astro scoped style이지만 `:root`/`html`/`body` 선택자는 unscoped로 출력된다(빌드 산출물에서 확인).
 - 서비스 카드는 `lab.json`의 `url` 필드로 링크됨 (새 탭 + `noopener`). `url`이 없으면 `#`.
+- 그리드의 남는 마지막 줄 칸은 `index.astro` 끝의 인라인 스크립트가 런타임에 빈 카드(`.grid-filler`)로 채운다 — 열 수가 가변이라 서버에서 계산할 수 없음. 이 스크립트를 지우면 레이아웃에 빈틈이 생긴다.
 
 ## Conventions
 

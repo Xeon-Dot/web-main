@@ -103,6 +103,27 @@ const services = lab.services;
         <footer>
             <p>© 2026 Nergis · xeon.kr</p>
         </footer>
+
+        <script>
+            // 마지막 줄의 남는 칸을 빈 카드로 채운다 (열 수는 화면 폭에 따라 달라짐).
+            const fillGrid = (grid) => {
+                grid.querySelectorAll(':scope > .grid-filler').forEach((el) => el.remove());
+                const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+                const items = grid.querySelectorAll(':scope > .card:not(.grid-filler)').length;
+                const missing = (cols - (items % cols)) % cols;
+                for (let i = 0; i < missing; i++) {
+                    const filler = document.createElement('div');
+                    filler.className = 'card grid-filler';
+                    filler.setAttribute('aria-hidden', 'true');
+                    grid.appendChild(filler);
+                }
+            };
+
+            const grids = document.querySelectorAll('.grid');
+            const syncGrids = () => grids.forEach(fillGrid);
+            syncGrids();
+            addEventListener('resize', syncGrids);
+        </script>
     </body>
 </html>
 
