@@ -88,9 +88,11 @@ const services = lab.services;
                     {services.map((service) => (
                         <a
                             class="card service-card"
-                            href={service.url ?? '#'}
-                            target={service.url ? '_blank' : undefined}
-                            rel={service.url ? 'noopener noreferrer' : undefined}
+                            href={service.url ?? "#"}
+                            target={service.url ? "_blank" : undefined}
+                            rel={
+                                service.url ? "noopener noreferrer" : undefined
+                            }
                         >
                             <span class="name">{service.name}</span>
                             <span class="desc">{service.desc}</span>
@@ -107,23 +109,31 @@ const services = lab.services;
         <script>
             // 마지막 줄의 남는 칸을 빈 카드로 채운다 (열 수는 화면 폭에 따라 달라짐).
             const fillGrid = (grid) => {
-                grid.querySelectorAll(':scope > .grid-filler').forEach((el) => el.remove());
-                const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-                const items = grid.querySelectorAll(':scope > .card:not(.grid-filler)').length;
+                grid.querySelectorAll(":scope > .grid-filler").forEach((el) =>
+                    el.remove(),
+                );
+                const cols =
+                    getComputedStyle(grid).gridTemplateColumns.split(
+                        " ",
+                    ).length;
+                const items = grid.querySelectorAll(
+                    ":scope > .card:not(.grid-filler)",
+                ).length;
                 const missing = (cols - (items % cols)) % cols;
                 for (let i = 0; i < missing; i++) {
-                    const filler = document.createElement('div');
-                    filler.className = 'card grid-filler';
-                    filler.setAttribute('aria-hidden', 'true');
-                    filler.textContent = 'coming soon';
+                    const filler = document.createElement("div");
+                    filler.className = "card grid-filler";
+                    filler.setAttribute("aria-hidden", "true");
+                    filler.innerHTML =
+                        "더 좋은 self-hosted 서비스를<br />찾고있어요!";
                     grid.appendChild(filler);
                 }
             };
 
-            const grids = document.querySelectorAll('.grid');
+            const grids = document.querySelectorAll(".grid");
             const syncGrids = () => grids.forEach(fillGrid);
             syncGrids();
-            addEventListener('resize', syncGrids);
+            addEventListener("resize", syncGrids);
         </script>
     </body>
 </html>
@@ -275,9 +285,12 @@ const services = lab.services;
         border: 1px dashed #334155;
         border-radius: 10px;
         color: #64748b;
-        font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-family:
+            "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas,
+            monospace;
         font-size: 13px;
         letter-spacing: 0.08em;
+        text-align: center;
     }
 
     .server-card .name {
