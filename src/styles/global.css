@@ -284,3 +284,8 @@ footer {
 .member-links a:hover {
   color: #aaf;
 }
+.member-links .icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
