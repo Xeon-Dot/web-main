@@ -201,3 +201,47 @@ footer {
   font-size: 13px;
   color: #94a3b8;
 }
+
+.redteam .badge,
+.redteam h2 {
+  color: #f87171;
+}
+.redteam .dot {
+  background: #f87171;
+  box-shadow: 0 0 8px #f87171;
+}
+.redteam .service-card:hover {
+  border-color: #f87171;
+}
+.focus-card h3 {
+  margin: 0 0 6px;
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 16px;
+  color: #f8fafc;
+}
+.focus-card .desc {
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.project-card .meta {
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  color: #64748b;
+}
+.more {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+.more a {
+  color: #aaf;
+}
+.more a:hover {
+  text-decoration: underline;
+}
+.note {
+  margin: 24px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
