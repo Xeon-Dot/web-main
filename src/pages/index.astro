@@ -115,6 +115,7 @@ const services = lab.services;
                     const filler = document.createElement('div');
                     filler.className = 'card grid-filler';
                     filler.setAttribute('aria-hidden', 'true');
+                    filler.textContent = 'coming soon';
                     grid.appendChild(filler);
                 }
             };
@@ -266,11 +267,17 @@ const services = lab.services;
 
     /* JS가 만든 요소는 data-astro-cid가 없어 scoped .card 스타일을 못 받는다. */
     :global(.grid-filler) {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         padding: 20px;
-        background: #111822;
-        border: 1px solid #1e293b;
+        background: transparent;
+        border: 1px dashed #334155;
         border-radius: 10px;
+        color: #64748b;
+        font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
     }
 
     .server-card .name {
