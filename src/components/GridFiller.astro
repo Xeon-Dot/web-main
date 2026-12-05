@@ -24,7 +24,10 @@
     };
 
     const grids = document.querySelectorAll<HTMLElement>(".grid");
-    const syncGrids = () => grids.forEach(fillGrid);
-    syncGrids();
-    addEventListener("resize", syncGrids);
+    grids.forEach(fillGrid);
+    let frame = 0;
+    addEventListener("resize", () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => grids.forEach(fillGrid));
+    });
 </script>

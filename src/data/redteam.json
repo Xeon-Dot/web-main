@@ -1,0 +1,55 @@
+{
+  "focus": [
+    {
+      "name": "모의해킹",
+      "desc": "웹·인프라·AD를 실제 공격 시나리오로 점검합니다."
+    },
+    {
+      "name": "리버싱 · 악성코드 분석",
+      "desc": "바이너리와 메모리에서 동작을 읽어냅니다."
+    },
+    {
+      "name": "메모리 포렌식",
+      "desc": "프로세스 스냅샷과 덤프로 흔적을 추적합니다."
+    },
+    {
+      "name": "보안 도구 개발",
+      "desc": "연구를 반복 가능하게 만드는 CLI·GUI 도구를 만듭니다."
+    }
+  ],
+  "members": [
+    {
+      "name": "Nergis",
+      "role": "팀장",
+      "avatar": "/avatars/nergis.png",
+      "links": [
+        { "label": "Web", "url": "https://nergis.dev", "icon": "web" },
+        { "label": "GitHub", "url": "https://github.com/Nergis0318", "icon": "github" },
+        { "label": "X", "url": "https://x.com/Dev_Nergis", "icon": "x" }
+      ]
+    },
+    {
+      "name": "Kalpha",
+      "role": "팀원",
+      "avatar": "/avatars/kalpha.png",
+      "links": [
+        { "label": "Web", "url": "https://kalpha.kr", "icon": "web" },
+        { "label": "GitHub", "url": "https://github.com/gguatit", "icon": "github" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "ARTEX-ko",
+      "desc": "AI 자율 침투 테스트 프레임워크 ARTEX의 한국어판",
+      "meta": "Go · AGPL-3.0",
+      "url": "https://github.com/Xeon-Security/artex-ko"
+    },
+    {
+      "name": "XMem",
+      "desc": "Windows 프로세스 메모리 공격·포렌식 연구 플랫폼",
+      "meta": "Rust · MIT",
+      "url": "https://github.com/Xeon-Security/XMem"
+    }
+  ]
+}

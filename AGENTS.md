@@ -13,10 +13,10 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 
 ## Content editing
 
-- 서버/서비스 데이터는 `src/data/lab.json`만 수정한다 (페이지가 import함). 이 파일이 사용자가 직접 채우는 곳.
-- 레이아웃·카피는 `src/pages/index.astro`, 스타일은 `src/styles/global.css`(전역 CSS, `index.astro` 프론트매터에서 import). scoped style이 아니므로 JS로 만든 요소도 스타일이 적용된다.
+- 홈 데이터는 `src/data/lab.json`, Red Team 데이터는 `src/data/redteam.json`만 수정한다 (페이지가 import함). 이 파일들이 사용자가 직접 채우는 곳.
+- 페이지 본문·카피는 `src/pages/*.astro`, 공통 head·nav·footer는 `src/layouts/Base.astro`, 스타일은 `src/styles/global.css`(전역 CSS, `Base.astro` 프론트매터에서 import). scoped style이 아니므로 JS로 만든 요소도 스타일이 적용된다.
 - 서비스 카드는 `lab.json`의 `url` 필드로 링크됨 (새 탭 + `noopener`). `url`이 없으면 `#`.
-- 그리드의 남는 마지막 줄 칸은 `index.astro` 끝의 인라인 스크립트가 런타임에 빈 카드(`.grid-filler`)로 채운다 — 열 수가 가변이라 서버에서 계산할 수 없음. 이 스크립트를 지우면 레이아웃에 빈틈이 생긴다.
+- 그리드의 남는 마지막 줄 칸은 `src/components/GridFiller.astro`가 런타임에 빈 카드(`.grid-filler`)로 채운다 — 열 수가 가변이라 서버에서 계산할 수 없음. 이 스크립트를 지우면 레이아웃에 빈틈이 생긴다.
 - 스타일을 다시 `<style>`(scoped)로 되돌리면 JS 생성 요소(`.grid-filler`)에 스타일이 안 붙는다 — 그때는 `:global()`이 필요했던 과거 버그 참고.
 
 ## Conventions
