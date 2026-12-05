@@ -1,3 +1,34 @@
+# AGENTS.md
+
+Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한국어 콘텐츠.
+설계/계획: `docs/superpowers/specs/2026-12-05-xeon-intro-site-design.md`, `docs/superpowers/plans/2026-12-05-xeon-intro-site.md`
+
+## Commands
+
+- `vp install` — 의존성 설치. 패키지 매니저는 **pnpm**(`pnpm-lock.yaml`); `npm install`을 쓰지 말 것.
+- `vp run dev` — 개발 서버 (`astro dev` 스크립트 실행). `vp dev`는 빌트인 Vite dev라 이 프로젝트에선 쓰지 않는다. 스크립트는 항상 `vp run <script>`로 실행.
+- `vp run build` — **유일한 검증 게이트**. 테스트 스위트는 없다 (`vp test` 대신 빌드 + 산출물 확인).
+- `vp check` — oxlint/oxfmt/tsc. 커밋 훅(`vite.config.ts`의 `staged`)이 staged 파일에 `vp check --fix`를 자동 실행하며 파일을 수정할 수 있다.
+- 빌드 후 `dist/index.html` 확인: 서버 카드 2개, 서비스 카드 10개, `<script` 0개, 한국어 문자열 정상, 외부 CDN 참조 0개.
+
+## Content editing
+
+- 서버/서비스 데이터는 `src/data/lab.json`만 수정한다 (페이지가 import함). 이 파일이 사용자가 직접 채우는 곳.
+- 레이아웃·카피·스타일은 `src/pages/index.astro` 단일 파일. Astro scoped style이지만 `:root`/`html`/`body` 선택자는 unscoped로 출력된다(빌드 산출물에서 확인).
+- 서비스 카드 링크는 `#` 플레이스홀더.
+
+## Conventions
+
+- 사이트 문구는 한국어 유지.
+- 브랜드: 대표색 `#aaf`, 배경 `#0a0e14`. 본문 Pretendard, 모노 요소(h1·서버명·스펙 라벨·nav 워드마크) JetBrains Mono.
+- 폰트는 npm 패키지로 자체 호스팅(`pretendard`, `@fontsource-variable/jetbrains-mono`, `index.astro` 프론트매터에서 CSS import) — CDN 링크를 다시 추가하지 말 것.
+- 단일 정적 페이지이므로 새 의존성 추가는 신중히.
+
+## Generated — 수정하지 말 것
+
+- `dist/`, `.astro/`, `.vite-hooks/` — 빌드/도구 생성물.
+- `package.json`의 `vite` override(`npm:@voidzero-dev/vite-plus-core`)는 Vite+ 툴체인 연결부 — 임의로 바꾸지 말 것.
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
