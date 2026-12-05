@@ -23,7 +23,7 @@ xeon.kr apex 도메인이 비어 있어, 그 자리에 Xeon(Nergis가 운영하�
 ## 결정된 사항
 
 - 프레임워크: Astro (minimal, 정적 출력)
-- 서체: Pretendard 자체 호스팅(npm `pretendard` 패키지, variable dynamic subset) — 본문/한글 텍스트. h1·서버명 등 라틴 모노 요소는 터미널 느낌 유지
+- 서체: 본문 Pretendard 자체 호스팅(npm `pretendard` 패키지, variable dynamic subset), 모노 요소(h1·서버명 등) JetBrains Mono 자체 호스팅(`@fontsource-variable/jetbrains-mono`)
 - 콘텐츠 데이터(하드웨어·서비스)는 `src/data/lab.json` 별도 파일에 두고 `index.astro`에서 import한다. 사용자는 JSON만 고치면 되고, 추후 스크립트·다른 페이지에서도 같은 데이터를 재사용할 수 있다
 - 서비스 카드의 링크는 예시이므로 `#` 플레이스홀더
 
