@@ -9,7 +9,7 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 - `vp run dev` — 개발 서버 (`astro dev` 스크립트 실행). `vp dev`는 빌트인 Vite dev라 이 프로젝트에선 쓰지 않는다. 스크립트는 항상 `vp run <script>`로 실행.
 - `vp run build` — **유일한 검증 게이트**. 테스트 스위트는 없다 (`vp test` 대신 빌드 + 산출물 확인).
 - `vp check` — oxlint/oxfmt/tsc. 커밋 훅(`vite.config.ts`의 `staged`)이 staged 파일에 `vp check --fix`를 자동 실행하며 파일을 수정할 수 있다.
-- 빌드 후 `dist/index.html` 확인: 서버 카드 2개, 서비스 카드 10개, `<script` 0개, 한국어 문자열 정상, 외부 CDN 참조 0개.
+- 빌드 후 `dist/index.html` 확인: 카드 수가 `lab.json`의 servers/services 항목 수와 일치, `<script` 0개, 한국어 문자열 정상, 외부 CDN 참조 0개.
 
 ## Content editing
 
