@@ -30,7 +30,7 @@
   ],
   "services": [
     { "name": "Xeon MCP", "desc": "무료 HTTP MCP 플랫폼", "url": "https://mcp.xeon.kr" },
-    { "name": "Arcane", "desc": "AI 에이전트 플랫폼", "url": "https://arcane.xeon.kr" },
+    { "name": "Arcane", "desc": "도커 컨테이너 관리", "url": "https://arcane.xeon.kr" },
     { "name": "Vaultwarden", "desc": "비밀번호 관리자", "url": "https://vw.xeon.kr" },
     { "name": "Wallos", "desc": "구독 추적", "url": "https://wallos.xeon.kr" },
     { "name": "BookOrbit", "desc": "전자책 서버", "url": "https://book.xeon.kr" },
