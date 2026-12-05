@@ -2,11 +2,11 @@
   "servers": [
     {
       "name": "XEON-01",
-      "role": "메인 서버 · 가상화",
-      "cpu": "Intel Xeon E5-2680 v4 (14C)",
-      "ram": "64GB DDR4 ECC",
-      "storage": "4TB (ZFS RAID-Z)",
-      "os": "Proxmox VE"
+      "role": "메인 서버",
+      "cpu": "Intel N150 (4C) @ 3.60GHz",
+      "ram": "16GB",
+      "storage": "937GB (btrfs)",
+      "os": "Debian 13 (trixie)"
     },
     {
       "name": "XEON-02",
