@@ -28,6 +28,7 @@ const members = [
     {
         name: "Nergis",
         role: "팀장",
+        avatar: "/avatars/nergis.png",
         links: [
             { label: "Web", url: "https://nergis.dev" },
             { label: "GitHub", url: "https://github.com/Nergis0318" },
@@ -37,6 +38,7 @@ const members = [
     {
         name: "Kalpha",
         role: "팀원",
+        avatar: "/avatars/kalpha.png",
         links: [
             { label: "Web", url: "https://kalpha.kr" },
             { label: "GitHub", url: "https://github.com/gguatit" },
@@ -124,8 +126,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xeon.kr");
                 <div class="grid" data-filler="함께할 팀원을 찾고 있습니다.">
                     {members.map((member) => (
                         <article class="card member-card">
-                            <h3 class="name">{member.name}</h3>
-                            <p class="role">{member.role}</p>
+                            <div class="member-head">
+                                <img
+                                    class="avatar"
+                                    src={member.avatar}
+                                    alt={`${member.name} 프로필 사진`}
+                                    width="48"
+                                    height="48"
+                                    loading="lazy"
+                                />
+                                <div>
+                                    <h3 class="name">{member.name}</h3>
+                                    <p class="role">{member.role}</p>
+                                </div>
+                            </div>
                             <ul class="member-links">
                                 {member.links.map((link) => (
                                     <li>
