@@ -1,32 +1,46 @@
 {
   "servers": [
     {
-      "name": "XEON-01",
-      "role": "메인 서버",
-      "cpu": "Intel N150 (4C) @ 3.60GHz",
-      "ram": "16GB",
-      "storage": "937GB (btrfs)",
-      "os": "Debian 13 (trixie)"
+      "name": "Denia",
+      "role": "Main",
+      "cpu": "Intel Xeon E5-2683 v4",
+      "gpu": "NVIDIA GeForce GTX 750",
+      "ram": "64GB DDR4 ECC",
+      "storage": "9.5TB (Mixed)",
+      "os": "Proxmox VE 9.3.1"
     },
     {
-      "name": "XEON-02",
-      "role": "NAS · 백업",
-      "cpu": "Intel Xeon E3-1230 v6 (4C)",
-      "ram": "32GB DDR4 ECC",
-      "storage": "24TB (RAID-Z2)",
-      "os": "TrueNAS"
+      "name": "Rosmontis",
+      "role": "Sub",
+      "cpu": "Intel N150",
+      "gpu": "Intel Graphics",
+      "ram": "16GB DDR4",
+      "storage": "1TB",
+      "os": "Debian 13"
+    },
+    {
+      "name": "Gilberta",
+      "role": "Bastion",
+      "cpu": "1 vCPU",
+      "gpu": "",
+      "ram": "2GB",
+      "storage": "40GB",
+      "os": "Ubuntu 26.04.1"
     }
   ],
   "services": [
-    { "name": "Nextcloud", "desc": "개인 클라우드 스토리지" },
-    { "name": "Jellyfin", "desc": "미디어 서버" },
-    { "name": "Pi-hole", "desc": "네트워크 전체 광고 차단" },
-    { "name": "Home Assistant", "desc": "홈 오토메이션" },
-    { "name": "Gitea", "desc": "셀프호스팅 Git" },
-    { "name": "Immich", "desc": "사진 백업 · 관리" },
-    { "name": "Vaultwarden", "desc": "비밀번호 관리자" },
-    { "name": "Grafana", "desc": "랩 모니터링 대시보드" },
-    { "name": "Uptime Kuma", "desc": "서비스 가동률 모니터링" },
-    { "name": "Nginx Proxy Manager", "desc": "리버스 프록시 관리" }
+    { "name": "Xeon MCP", "desc": "무료 HTTP MCP 플랫폼", "url": "https://mcp.xeon.kr" },
+    { "name": "Arcane", "desc": "AI 에이전트 플랫폼", "url": "https://arcane.xeon.kr" },
+    { "name": "Vaultwarden", "desc": "비밀번호 관리자", "url": "https://vw.xeon.kr" },
+    { "name": "Wallos", "desc": "구독 추적", "url": "https://wallos.xeon.kr" },
+    { "name": "BookOrbit", "desc": "전자책 서버", "url": "https://book.xeon.kr" },
+    { "name": "SearXNG", "desc": "프라이버시 메타 검색", "url": "https://searxng.xeon.kr" },
+    { "name": "Proxmox VE", "desc": "가상화 호스트 관리", "url": "https://proxmox.xeon.kr" },
+    { "name": "TrueNAS", "desc": "NAS 관리", "url": "https://truenas.xeon.kr" },
+    { "name": "Bucket", "desc": "오브젝트 스토리지 (S3)", "url": "https://bucket.xeon.kr" },
+    { "name": "B-Console", "desc": "스토리지 콘솔", "url": "https://b-console.xeon.kr" },
+    { "name": "Log", "desc": "로그 뷰어", "url": "https://log.xeon.kr" },
+    { "name": "Mirror", "desc": "파일 미러", "url": "https://mirror.xeon.kr" },
+    { "name": "Status", "desc": "서비스 상태 페이지", "url": "https://status.xeon.kr" }
   ]
 }

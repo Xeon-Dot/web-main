@@ -86,7 +86,12 @@ const services = lab.services;
                 <h2 id="services-title">SERVICES</h2>
                 <div class="grid">
                     {services.map((service) => (
-                        <a class="card service-card" href="#">
+                        <a
+                            class="card service-card"
+                            href={service.url ?? '#'}
+                            target={service.url ? '_blank' : undefined}
+                            rel={service.url ? 'noopener noreferrer' : undefined}
+                        >
                             <span class="name">{service.name}</span>
                             <span class="desc">{service.desc}</span>
                         </a>

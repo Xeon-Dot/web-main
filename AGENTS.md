@@ -15,7 +15,7 @@ Xeon(Nergis의 Home Lab) 소개 사이트 — Astro 정적 단일 페이지, 한
 
 - 서버/서비스 데이터는 `src/data/lab.json`만 수정한다 (페이지가 import함). 이 파일이 사용자가 직접 채우는 곳.
 - 레이아웃·카피·스타일은 `src/pages/index.astro` 단일 파일. Astro scoped style이지만 `:root`/`html`/`body` 선택자는 unscoped로 출력된다(빌드 산출물에서 확인).
-- 서비스 카드 링크는 `#` 플레이스홀더.
+- 서비스 카드는 `lab.json`의 `url` 필드로 링크됨 (새 탭 + `noopener`). `url`이 없으면 `#`.
 
 ## Conventions
 
