@@ -128,7 +128,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xeon.kr");
 
         <script>
             // 마지막 줄의 남는 칸을 빈 카드로 채운다 (열 수는 화면 폭에 따라 달라짐).
-            const fillGrid = (grid) => {
+            const fillGrid = (grid: HTMLElement) => {
                 grid.querySelectorAll(":scope > .grid-filler").forEach((el) =>
                     el.remove(),
                 );
@@ -150,7 +150,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xeon.kr");
                 }
             };
 
-            const grids = document.querySelectorAll(".grid");
+            const grids = document.querySelectorAll<HTMLElement>(".grid");
             const syncGrids = () => grids.forEach(fillGrid);
             syncGrids();
             addEventListener("resize", syncGrids);
