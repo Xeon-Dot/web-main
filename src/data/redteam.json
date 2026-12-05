@@ -40,10 +40,10 @@
   ],
   "projects": [
     {
-      "name": "ARTEX-ko",
-      "desc": "AI 자율 침투 테스트 프레임워크 ARTEX의 한국어판",
-      "meta": "Go · AGPL-3.0",
-      "url": "https://github.com/Xeon-Security/artex-ko"
+      "name": "Windows_C2-RAT",
+      "desc": "Windows 대상 C2, RAT",
+      "meta": "Go · BSD-3-Clause license",
+      "url": "https://github.com/Xeon-Security/Windows_C2-RAT"
     },
     {
       "name": "XMem",
