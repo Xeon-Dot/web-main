@@ -117,3 +117,6 @@ dist
 
 # astro cache
 .astro/
+
+# playwright mcp snapshots
+.playwright-mcp/
