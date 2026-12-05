@@ -35,11 +35,6 @@
     { "name": "Wallos", "desc": "구독 추적", "url": "https://wallos.xeon.kr" },
     { "name": "BookOrbit", "desc": "전자책 서버", "url": "https://book.xeon.kr" },
     { "name": "SearXNG", "desc": "프라이버시 메타 검색", "url": "https://searxng.xeon.kr" },
-    { "name": "Proxmox VE", "desc": "가상화 호스트 관리", "url": "https://proxmox.xeon.kr" },
-    { "name": "TrueNAS", "desc": "NAS 관리", "url": "https://truenas.xeon.kr" },
-    { "name": "Bucket", "desc": "오브젝트 스토리지 (S3)", "url": "https://bucket.xeon.kr" },
-    { "name": "B-Console", "desc": "스토리지 콘솔", "url": "https://b-console.xeon.kr" },
-    { "name": "Log", "desc": "로그 뷰어", "url": "https://log.xeon.kr" },
     { "name": "Mirror", "desc": "파일 미러", "url": "https://mirror.xeon.kr" },
     { "name": "Status", "desc": "서비스 상태 페이지", "url": "https://status.xeon.kr" }
   ]

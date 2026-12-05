@@ -32,12 +32,14 @@
 ### Task 1: Astro minimal 프로젝트 구성
 
 **Files:**
+
 - Create: `package.json`
 - Create: `astro.config.mjs`
 - Create: `src/pages/index.astro` (빈 골격만)
 - Create: `src/env.d.ts`
 
 **Interfaces:**
+
 - Consumes: 없음
 - Produces: `npm run dev` / `npm run build`가 동작하는 Astro 프로젝트. Task 2는 `src/pages/index.astro`를 덮어쓴다.
 
@@ -46,6 +48,7 @@
 `npm create astro`는 대화형 프롬프트가 있어 비확성 폴더(README, LICENSE 존재)에서 불확실하므로 수동으로 최소 파일을 만든다:
 
 `package.json`:
+
 ```json
 {
   "name": "xeon-kr-web",
@@ -54,21 +57,28 @@
   "dependencies": { "astro": "^5" }
 }
 ```
+
 `astro.config.mjs`:
+
 ```js
-import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://xeon.kr' });
+import { defineConfig } from "astro/config";
+export default defineConfig({ site: "https://xeon.kr" });
 ```
+
 `src/env.d.ts`:
+
 ```ts
 /// <reference types="astro/client" />
 ```
+
 `src/pages/index.astro` 골격:
+
 ```astro
 ---
 ---
 <html lang="ko"><head><meta charset="utf-8"><title>Xeon</title></head><body></body></html>
 ```
+
 그리고 `npm install`.
 
 - [ ] **Step 2: 빌드 검증**
@@ -82,6 +92,7 @@ Expected: exit 0, `dist/index.html` 생성.
 git add package.json package-lock.json astro.config.mjs src/ .gitignore
 git commit -m "feat: astro minimal scaffold"
 ```
+
 (`.gitignore`에 `node_modules`, `dist`가 없으면 추가한다.)
 
 ---
@@ -89,21 +100,38 @@ git commit -m "feat: astro minimal scaffold"
 ### Task 2: 소개 페이지 구현
 
 **Files:**
+
 - Create: `src/data/lab.json`
 - Modify: `src/pages/index.astro` (전체 작성)
 
 **Interfaces:**
+
 - Consumes: Task 1의 빌드 파이프라인
 - Produces: 완성된 단일 페이지. 사용자가 수정하는 곳은 `src/data/lab.json` 하나뿐.
 
 - [ ] **Step 1: 데이터 파일 작성**
 
 `src/data/lab.json` — 사용자가 직접 수정하는 유일한 콘텐츠 파일:
+
 ```json
 {
   "servers": [
-    { "name": "XEON-01", "role": "메인 서버 · 가상화", "cpu": "Intel Xeon E5-2680 v4 (14C)", "ram": "64GB DDR4 ECC", "storage": "4TB (ZFS RAID-Z)", "os": "Proxmox VE" },
-    { "name": "XEON-02", "role": "NAS · 백업", "cpu": "Intel Xeon E3-1230 v6 (4C)", "ram": "32GB DDR4 ECC", "storage": "24TB (RAID-Z2)", "os": "TrueNAS" }
+    {
+      "name": "XEON-01",
+      "role": "메인 서버 · 가상화",
+      "cpu": "Intel Xeon E5-2680 v4 (14C)",
+      "ram": "64GB DDR4 ECC",
+      "storage": "4TB (ZFS RAID-Z)",
+      "os": "Proxmox VE"
+    },
+    {
+      "name": "XEON-02",
+      "role": "NAS · 백업",
+      "cpu": "Intel Xeon E3-1230 v6 (4C)",
+      "ram": "32GB DDR4 ECC",
+      "storage": "24TB (RAID-Z2)",
+      "os": "TrueNAS"
+    }
   ],
   "services": [
     { "name": "Nextcloud", "desc": "개인 클라우드 스토리지" },
@@ -130,6 +158,7 @@ git commit -m "feat: astro minimal scaffold"
 
 Run: `npm run build`
 Expected: exit 0. 그리고 `dist/index.html`에서:
+
 - `XEON-01` 1회, `XEON-02` 1회 (서버 2개 확인)
 - 서비스 카드 개수: `class="service-card"`(또는 그에 대응하는 클래스명) 10회
 - `Nergis의 Home Lab` 문자열 존재 (한국어 깨짐 확인)
